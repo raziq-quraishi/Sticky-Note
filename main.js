@@ -38,7 +38,37 @@ document.addEventListener('mousedown', (e)=>{
             x:e.clientX,
             y:e.clientY
         }
-
-        console.table(cursor);
     }
+
+    note ={
+        dom:e.target,
+        x:e.target.getBoundingClientRect().left,
+        y:e.target.getBoundingClientRect().top
+    }
+    console.table(note);
+})
+
+document.addEventListener('mousemove', (e)=>{
+
+    if(note.dom == null) return;
+
+    let currentCursor={
+        x:e.clientX,
+        y:e.clientY
+    }
+    let distance={
+        x:currentCursor.x - cursor.x,
+        y:currentCursor.y - cursor.y
+    }
+    note.dom.style.left=(note.x + distance.x) + 'px';
+    note.dom.style.top=(note.y + distance.y) + 'px';
+    note.dom.style.cursor='grab';
+
+})
+
+document.addEventListener('mouseup',()=>{
+    if( note.dom == null) return;
+    note.dom.style.cursor='default';
+    note.dom = null;
+
 })
